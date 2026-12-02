@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import LightSource, TwoSlopeNorm  # noqa: E402
+from matplotlib import patheffects  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 import analyse  # noqa: E402
@@ -21,6 +22,19 @@ FIG = os.path.join(common.ROOT, "figures")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.linewidth": 0.6,
                      "savefig.dpi": 300, "savefig.bbox": "tight"})
 NETS = {"short": "pairs of at most 24 days", "all": "short plus near-annual pairs"}
+# label offset (deg lon, deg lat) and alignment per station: QTIT/QTAG and SBKW/JHAK sit close together
+LABEL = {"QTIT": (-0.007, -0.010, "right"), "QTAG": (0.007, 0.003, "left"), "JHAK": (0.007, 0.003, "left"),
+         "SBKW": (-0.007, 0.004, "right"), "KHAL": (0.007, 0.0, "left")}
+HALO = [patheffects.withStroke(linewidth=2, foreground="white")]
+
+
+def stations(ax):
+    for name, lat, lon, *_ in L.GPS:
+        dx, dy, ha = LABEL[name]
+        ax.plot(lon, lat, "^", ms=6, mfc="yellow", mec="k", mew=0.6, zorder=5)
+        ax.text(lon + dx, lat + dy, name, fontsize=6.5, weight="bold", ha=ha, va="center", path_effects=HALO, zorder=6)
+
+
 ROAD_STYLE = {"motorway": 1.4, "trunk": 1.2, "primary": 0.9, "secondary": 0.6}
 
 
@@ -66,7 +80,7 @@ def draw_roads(ax, ways):
 
 
 def fig_vertical(gs, rs, ways):
-    fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.9))
+    fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.2), layout="constrained")
     norm = TwoSlopeNorm(vmin=-200, vcenter=0, vmax=20)
     for ax, net in zip(axs, NETS):
         g, res = gs[net], rs[net]
@@ -74,24 +88,22 @@ def fig_vertical(gs, rs, ways):
         im = ax.imshow(g["vu"], cmap="RdBu", norm=norm, extent=ext, alpha=0.85, interpolation="nearest")
         ax.contour(g["lon"], g["lat"], g["ref"].astype(float), levels=[0.5], colors="#1b7837", linewidths=0.4)
         draw_roads(ax, ways)
-        for name, lat, lon, *_ in L.GPS:
-            ax.plot(lon, lat, "^", ms=6, mfc="yellow", mec="k", mew=0.6)
-            ax.text(lon + 0.006, lat + 0.004, name, fontsize=6.5, weight="bold")
+        stations(ax)
         c = g["centre"]
-        ax.plot(c[1], c[0], "*", ms=9, mfc="w", mec="k", mew=0.6)
+        ax.plot(c[1], c[0], "o", ms=13, mfc="none", mec="k", mew=1.4, zorder=4)
         p = res["common_period"]
         map_axes(ax, g, f"Vertical velocity, {NETS[net]}\n{p[0]} to {p[1]}")
-    cb = fig.colorbar(im, ax=axs, shrink=0.8, pad=0.03, ticks=[-200, -150, -100, -50, 0, 20])
+    cb = fig.colorbar(im, ax=axs, shrink=0.85, ticks=[-200, -150, -100, -50, 0, 20])
     cb.set_label("vertical velocity (mm/yr, negative = sinking)")
-    fig.text(0.08, -0.02, "Same data, two interferogram networks. Triangles: GPS stations (Kakar et al. 2020). Star: fastest point. Grey: no "
+    fig.supxlabel("Same data, two interferogram networks. Triangles: GPS stations (Kakar et al. 2020). Ring: fastest point. Grey: no "
                 "valid data. Green outline: reference pixels (bedrock foothills, 1900 to 2300 m). Lines: OSM main roads.",
-             fontsize=6.5)
+                  fontsize=6.5)
     fig.savefig(os.path.join(FIG, "fig1_vertical_velocity_map.png"))
     plt.close(fig)
 
 
 def fig_los(g, res, ways):
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
+    fig, axs = plt.subplots(1, 2, figsize=(11, 3.9), layout="constrained")
     norm = TwoSlopeNorm(vmin=-130, vcenter=0, vmax=20)
     for ax, key, name in [(axs[0], "va", f"LOS {common.FRAMES[0]} (ascending)"),
                           (axs[1], "vd_on_a", f"LOS {common.FRAMES[1]} (descending)")]:
@@ -99,9 +111,9 @@ def fig_los(g, res, ways):
         im = ax.imshow(g[key], cmap="RdBu", norm=norm, extent=ext, alpha=0.85, interpolation="nearest")
         draw_roads(ax, ways)
         map_axes(ax, g, name)
-    cb = fig.colorbar(im, ax=axs, shrink=0.8, pad=0.02)
+    cb = fig.colorbar(im, ax=axs, shrink=0.85)
     cb.set_label("LOS velocity (mm/yr, negative = away from satellite)")
-    fig.suptitle(f"Line-of-sight velocity, {NETS['short']}", fontsize=9, x=0.1, ha="left")
+    fig.suptitle(f"Line-of-sight velocity, {NETS['short']}", fontsize=9)
     fig.savefig(os.path.join(FIG, "fig2_los_velocity_asc_desc.png"))
     plt.close(fig)
 
@@ -158,13 +170,13 @@ def fig_gps(rs):
     ax.set_ylabel("vertical velocity (mm/yr)")
     ax.axhline(0, color="k", lw=0.5)
     ax.grid(axis="y", lw=0.3)
-    ax.legend(fontsize=6.5, frameon=False, loc="lower right")
+    ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     fig.savefig(os.path.join(FIG, "fig5_gps_comparison.png"))
     plt.close(fig)
 
 
 def fig_exposure(rs):
-    fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.0), layout="constrained")
     cls = ["> 5 cm/yr", "> 10 cm/yr"]
     for k, (net, col) in enumerate(zip(NETS, ["#2166ac", "#92c5de"])):
         e = rs[net]["exposure"]
