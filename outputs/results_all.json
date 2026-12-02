@@ -1,0 +1,168 @@
+{
+ "network": "all",
+ "frames": {
+  "042A_05933_131313": {
+   "epochs": 187,
+   "first": "2019-01-03",
+   "last": "2025-12-21",
+   "epochs_in_common_period": 177,
+   "ref_pixels": 37629,
+   "ref_shift_mm_yr": 0.4,
+   "licsbas_refarea": "247:248/166:167",
+   "valid_pixels": 104276,
+   "pixels_in_clip": 122931
+  },
+  "151D_06038_131313": {
+   "epochs": 137,
+   "first": "2019-03-12",
+   "last": "2025-11-11",
+   "epochs_in_common_period": 137,
+   "ref_pixels": 38471,
+   "ref_shift_mm_yr": 0.22,
+   "licsbas_refarea": "354:355/63:64",
+   "valid_pixels": 105256,
+   "pixels_in_clip": 122931
+  }
+ },
+ "common_period": [
+  "2019-03-12",
+  "2025-11-11"
+ ],
+ "los_full_period_peak_mm_yr": {
+  "042A_05933_131313": -91.5,
+  "151D_06038_131313": -99.5
+ },
+ "vertical": {
+  "valid_pixels_in_box": 60923,
+  "peak_mm_yr_3x3median": -121.2,
+  "peak_location": [
+   30.2003,
+   67.0037
+  ],
+  "min_single_pixel_mm_yr": -122.2,
+  "median_all_valid_mm_yr": -0.2,
+  "median_subsiding_lt10_mm_yr": -25.7,
+  "area_lt10_km2": 97.2,
+  "area_lt50_km2": 26.2,
+  "area_lt100_km2": 0.8,
+  "volume_loss_rate_km3_yr": 0.0035,
+  "east_median_in_subsiding_mm_yr": 1.3,
+  "east_p95_abs_in_subsiding_mm_yr": 11.7,
+  "lowering_at_peak_over_common_period_cm": 80.8,
+  "reference_area_vertical_std_mm_yr": 1.6
+ },
+ "centre_timeseries": {
+  "042A_05933_131313": {
+   "up_component": 0.74,
+   "total_los_mm": -591.6,
+   "total_vertical_equiv_mm": -799.4,
+   "span": [
+    "2019-01-03",
+    "2025-12-21"
+   ]
+  },
+  "151D_06038_131313": {
+   "up_component": 0.803,
+   "total_los_mm": -649.1,
+   "total_vertical_equiv_mm": -808.1,
+   "span": [
+    "2019-03-12",
+    "2025-11-11"
+   ]
+  }
+ },
+ "gps": [
+  {
+   "station": "QTIT",
+   "lat": 30.16291436,
+   "lon": 66.9888975,
+   "gps_rate_mm_yr": -120.2,
+   "gps_period": "2008-08 to 2016-01",
+   "insar_vertical_mm_yr": -72.4,
+   "insar_los_asc_mm_yr": -49.1,
+   "insar_los_desc_mm_yr": -61.4,
+   "n_pixels": 7,
+   "difference_mm_yr": 47.8
+  },
+  {
+   "station": "QTAG",
+   "lat": 30.16624095,
+   "lon": 66.9908418,
+   "gps_rate_mm_yr": -106.8,
+   "gps_period": "2006-07 to 2016-01",
+   "insar_vertical_mm_yr": -63.3,
+   "insar_los_asc_mm_yr": -47.0,
+   "insar_los_desc_mm_yr": -51.2,
+   "n_pixels": 5,
+   "difference_mm_yr": 43.5
+  },
+  {
+   "station": "JHAK",
+   "lat": 30.18506981,
+   "lon": 66.99151868,
+   "gps_rate_mm_yr": -88.3,
+   "gps_period": "2011-06 to 2016-01",
+   "insar_vertical_mm_yr": -78.9,
+   "insar_los_asc_mm_yr": -59.1,
+   "insar_los_desc_mm_yr": -59.5,
+   "n_pixels": 7,
+   "difference_mm_yr": 9.4
+  },
+  {
+   "station": "SBKW",
+   "lat": 30.19146625,
+   "lon": 66.9591966,
+   "gps_rate_mm_yr": -29.0,
+   "gps_period": "2012-01 to 2016-01",
+   "insar_vertical_mm_yr": -6.8,
+   "insar_los_asc_mm_yr": -6.9,
+   "insar_los_desc_mm_yr": -3.8,
+   "n_pixels": 26,
+   "difference_mm_yr": 22.2
+  },
+  {
+   "station": "KHAL",
+   "lat": 30.30112026,
+   "lon": 66.93319597,
+   "gps_rate_mm_yr": -35.1,
+   "gps_period": "2009-04 to 2016-01",
+   "insar_vertical_mm_yr": -2.4,
+   "insar_los_asc_mm_yr": -2.5,
+   "insar_los_desc_mm_yr": -1.9,
+   "n_pixels": 5,
+   "difference_mm_yr": 32.7
+  }
+ ],
+ "exposure": {
+  "buildings_total": 535806,
+  "buildings_with_data": 263507,
+  "buildings_lt50": 68145,
+  "buildings_lt100": 2257,
+  "roads": {
+   "tertiary": {
+    "total_km": 264.2,
+    "data_km": 106.6,
+    "lt50_km": 11.7,
+    "lt100_km": 2.0
+   },
+   "secondary": {
+    "total_km": 151.2,
+    "data_km": 84.0,
+    "lt50_km": 8.3,
+    "lt100_km": 0.7
+   },
+   "trunk": {
+    "total_km": 156.6,
+    "data_km": 46.1,
+    "lt50_km": 2.9,
+    "lt100_km": 0.0
+   },
+   "primary": {
+    "total_km": 264.4,
+    "data_km": 117.2,
+    "lt50_km": 28.5,
+    "lt100_km": 3.2
+   }
+  }
+ }
+}

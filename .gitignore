@@ -1,0 +1,8 @@
+# raw and intermediate data (re-download with the scripts in src/)
+data/
+work/
+tools/
+.env/
+__pycache__/
+*.pyc
+*.part

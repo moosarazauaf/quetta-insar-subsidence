@@ -1,0 +1,46 @@
+{
+ "042A_05933_131313": {
+  "short": {
+   "pairs": 293,
+   "median_sinking_mm_yr": {
+    "QTIT": 168.7,
+    "QTAG": 159.6,
+    "JHAK": 136.7,
+    "SBKW": 30.5,
+    "KHAL": 18.0
+   }
+  },
+  "annual": {
+   "pairs": 100,
+   "median_sinking_mm_yr": {
+    "QTIT": 70.9,
+    "QTAG": 66.8,
+    "JHAK": 79.3,
+    "SBKW": 10.9,
+    "KHAL": 2.9
+   }
+  }
+ },
+ "151D_06038_131313": {
+  "short": {
+   "pairs": 200,
+   "median_sinking_mm_yr": {
+    "QTIT": 159.7,
+    "QTAG": 166.7,
+    "JHAK": 116.5,
+    "SBKW": 1.9,
+    "KHAL": 55.6
+   }
+  },
+  "annual": {
+   "pairs": 101,
+   "median_sinking_mm_yr": {
+    "QTIT": 77.6,
+    "QTAG": 62.7,
+    "JHAK": 72.3,
+    "SBKW": 4.8,
+    "KHAL": 2.4
+   }
+  }
+ }
+}
